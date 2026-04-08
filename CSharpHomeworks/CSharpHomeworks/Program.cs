@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading;
 
 namespace CSharpHomeworks
 {
@@ -84,7 +85,7 @@ namespace CSharpHomeworks
                 int cardCount = item.Value;
                 if (monsterDataSheet.TryGetValue(cardId, out FantasyMonster? monster))
                 {
-                    GameHelper.GetMonsterRankToColor(monster.Stats.rank);
+                    GameHelper.PrintRankWithColor(monster.Stats.rank);
                     Console.Write($"[{monster.Stats.id}]{monster.Stats.name} | 수량: {cardCount} / {MAX_CARD_COUNT} ");
                     GameHelper.GetAttackTypeToIcon(monster.Stats.type);
                 }
@@ -123,7 +124,7 @@ namespace CSharpHomeworks
     {
         Random rand = new Random();
         private List<FantasyMonster> monsterPool;
-        private Stack<string> drawLog = new Stack<string>();
+        private Stack<(DateTime Time, FantasyMonster Monster)> drawLog = new Stack<(DateTime, FantasyMonster)>();
 
         public SummonSystem(List<FantasyMonster> list)
         {
@@ -134,18 +135,24 @@ namespace CSharpHomeworks
         {
             List<FantasyMonster> resultList = new List<FantasyMonster>();
 
-            Console.WriteLine($"=== {count}회 연속 소환을 시작합니다! ===");
+            GameHelper.PrintLine(40, '=');
+            Console.WriteLine($"✨{count}회 연속 소환을 시작합니다! ✨");
+            GameHelper.PrintLine(40, '=');
+
             for (int i = 0; i < count; i++)
             {
                 int index = rand.Next(0, monsterPool.Count);
                 FantasyMonster selected = monsterPool[index];
 
                 resultList.Add(selected);
-                string log = $"[{DateTime.Now:HH:mm:ss}] {selected.Stats.name} ";
-                
-                drawLog.Push(log);
- 
-                Console.WriteLine($"{i + 1}회차: {selected.Stats.name} 획득!");
+                drawLog.Push((DateTime.Now, selected));
+
+                Console.WriteLine($"{i + 1}회차: ");
+                GameHelper.PrintRankWithColor(selected.Stats.rank);
+                Console.Write($" {selected.Stats.name} ");
+                GameHelper.GetAttackTypeToIcon(selected.Stats.type);
+
+                Thread.Sleep(200);
             }
 
             return resultList;
@@ -153,10 +160,17 @@ namespace CSharpHomeworks
 
         public void ShowDrawLog()
         {
-            Console.WriteLine("=== 최근 획득 기록 ===");
+            if (drawLog.Count == 0)
+            {
+                Console.WriteLine("소환 기록이 없습니다.");
+                return;
+            }
+
             foreach (var log in drawLog)
             {
-                Console.WriteLine(log);
+                Console.Write($"[{log.Time:HH:mm:ss}] ");
+                GameHelper.PrintRankWithColor(log.Monster.Stats.rank);
+                Console.WriteLine($" {log.Monster.Stats.name}");
             }
         }
     }

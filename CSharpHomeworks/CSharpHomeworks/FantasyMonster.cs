@@ -54,7 +54,7 @@ namespace CSharpHomeworks
         public void DisplayMonsterInfo()
         {
             Console.WriteLine("===============");
-            GameHelper.GetMonsterRankToColor(Stats.rank);
+            GameHelper.PrintRankWithColor(Stats.rank);
             Console.Write($"{Stats.name}\ncost: {Stats.cost} ");
             GameHelper.GetAttackTypeToIcon(Stats.type);
             Console.WriteLine($"Atk {Stats.attack} / Hp {CurHp}");
