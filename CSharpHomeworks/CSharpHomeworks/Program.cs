@@ -59,21 +59,21 @@ namespace CSharpHomeworks
         private Dictionary<int, int> playerDeck = new Dictionary<int, int>();
         private const int MAX_CARD_COUNT = 3;
 
-        private Dictionary<int, MonsterStats> monsterDataSheet;
-        public DeckManager(Dictionary<int, MonsterStats> dataSheet)
+        private Dictionary<int, FantasyMonster> monsterDataSheet;
+        public DeckManager(Dictionary<int, FantasyMonster> dataSheet)
         {
             this.monsterDataSheet = dataSheet;
         }
 
         public void AddCard(int id)
         {
-            if (monsterDataSheet == null || !monsterDataSheet.TryGetValue(id, out MonsterStats stats))
+            if (monsterDataSheet == null || !monsterDataSheet.TryGetValue(id, out FantasyMonster? monster))
             {
                 Console.WriteLine($"[오류] ID {id}에 해당하는 몬스터 데이터가 존재하지 않습니다.");
                 return;
             }
 
-            string cardName = stats.name;
+            string cardName = monster.Stats.name;
             if (playerDeck.ContainsKey(id))
             {
                 if (playerDeck[id] < MAX_CARD_COUNT)
@@ -93,13 +93,13 @@ namespace CSharpHomeworks
 
         public void RemoveCard(int id)
         {
-            if (monsterDataSheet == null || !monsterDataSheet.TryGetValue(id, out MonsterStats stats))
+            if (monsterDataSheet == null || !monsterDataSheet.TryGetValue(id, out FantasyMonster? monster))
             {
                 Console.WriteLine($"[오류] 데이터 시트에 ID {id} 정보가 없어 삭제할 이름을 알 수 없습니다.");
                 return;
             }
 
-            string cardName = stats.name;
+            string cardName = monster.Stats.name;
             if (playerDeck.ContainsKey(id))
             {
                 playerDeck[id]--;
@@ -117,7 +117,7 @@ namespace CSharpHomeworks
             }
         }
 
-        public void DisplayDeck(Dictionary<int, MonsterStats> sheet)
+        public void DisplayDeck()
         {
             Console.WriteLine("\n===== 현재 내 덱 상태 =====");
             if (playerDeck == null || playerDeck.Count == 0)
@@ -130,11 +130,11 @@ namespace CSharpHomeworks
             {
                 int cardId = item.Key;
                 int cardCount = item.Value;
-                if (monsterDataSheet.TryGetValue(cardId, out MonsterStats stats))
+                if (monsterDataSheet.TryGetValue(cardId, out FantasyMonster? monster))
                 {
-                    GameHelper.GetMonsterRankToColor(stats.rank);
-                    Console.Write($"{stats.name} | 수량: {cardCount} / {MAX_CARD_COUNT} ");
-                    GameHelper.GetAttackTypeToIcon(stats.type);
+                    GameHelper.GetMonsterRankToColor(monster.Stats.rank);
+                    Console.Write($"{monster.Stats.name} | 수량: {cardCount} / {MAX_CARD_COUNT} ");
+                    GameHelper.GetAttackTypeToIcon(monster.Stats.type);
                 }
                 else
                 {
@@ -151,26 +151,21 @@ namespace CSharpHomeworks
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;     // 특수문자 출력을 위해 사용
-            Dictionary<int, MonsterStats> testSheet = new Dictionary<int, MonsterStats>();
-            FantasyMonster dragonTest = new BlackDragon();
-            FantasyMonster slimeTest = new Slime();
+            Dictionary<int, FantasyMonster> testSheet = new Dictionary<int, FantasyMonster>();
+            List<FantasyMonster> monsterPool = new List<FantasyMonster>()
+            {
+                new BlackDragon(), new Slime(), new Gatekeeper(), new Troll(), new Dinosaur()
+            };
 
-            DeckManager myDeck = new DeckManager(testSheet);
-            testSheet.Add(dragonTest.Stats.id, dragonTest.Stats);
-            testSheet.Add(slimeTest.Stats.id, slimeTest.Stats);
+            foreach (var monster in monsterPool)
+            {
+                testSheet.Add(monster.Stats.id, monster);
+                if (monster is BlackDragon dragon)
+                {
+                    dragon.ImmuneEffect();
+                }
+            }
 
-            dragonTest.DisplayMonsterInfo();
-            slimeTest.DisplayMonsterInfo();
-
-            Console.WriteLine("=====카드 추가 로직 테스트=====");
-            myDeck.AddCard(dragonTest.Stats.id);
-            myDeck.AddCard(slimeTest.Stats.id);
-
-            myDeck.AddCard(dragonTest.Stats.id);
-            myDeck.AddCard(dragonTest.Stats.id);
-            myDeck.AddCard(dragonTest.Stats.id);
-
-            myDeck.DisplayDeck(testSheet);
         }
     }
 }

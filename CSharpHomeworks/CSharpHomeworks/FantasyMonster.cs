@@ -62,7 +62,7 @@ namespace CSharpHomeworks
         }
     }
 
-    public class BlackDragon : FantasyMonster, Immune
+    public class BlackDragon : FantasyMonster, IImmune
     {
         public BlackDragon() 
             : base(new MonsterStats(101, "블랙 드래곤", MonsterRank.Legendary, AttackType.Melee, 9, 12, 12)) { }
@@ -85,7 +85,25 @@ namespace CSharpHomeworks
         }
     }
 
-    public interface Immune
+    public class Gatekeeper : FantasyMonster
+    {
+        public Gatekeeper()
+            : base(new MonsterStats(201, "문지기", MonsterRank.Unique, AttackType.Melee, 5, 4, 15)) { }
+    }
+
+    public class Troll : FantasyMonster
+    {
+        public Troll()
+            : base(new MonsterStats(301, "트롤", MonsterRank.Rare, AttackType.Melee, 4, 7, 8)) { }
+    }
+
+    public class Dinosaur : FantasyMonster
+    {
+        public Dinosaur()
+            : base(new MonsterStats(401, "공룡", MonsterRank.Ancient, AttackType.Melee, 10, 15, 20)) { }
+    }
+
+    public interface IImmune
     {
         public void ImmuneEffect();
     }
