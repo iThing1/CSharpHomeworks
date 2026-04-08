@@ -1,69 +1,35 @@
-﻿namespace CSharpHomeworks
+﻿using System;
+using System.Collections.Generic;
+
+namespace CSharpHomeworks
 {
-    namespace CSharpHomeworks
+    public static class GameHelper
     {
-        public enum MonsterRank
+        public static void GetMonsterRankToColor(MonsterRank rank)
         {
-            None = 0,
-            Normal,
-            Rare,
-            Unique,
-            Legendary,
-            Ancient,
-            Counter
-        }
-
-        public class FantasyMonster
-        {
-            public string Name { get; protected set; } = string.Empty;
-            public MonsterRank Rank { get; protected set; }
-            public int Level { get; protected set; }
-
-            public void DisplayMonsterInfo()
+            switch (rank)
             {
-                Console.WriteLine($"Name: {Name}");
-                Console.WriteLine($"Rank: {Rank}");
-                Console.WriteLine($"Level: {Level}");
+                case MonsterRank.None:
+                    Console.ForegroundColor = ConsoleColor.White;
+                    break;
+                case MonsterRank.Normal:
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    break;
+                case MonsterRank.Rare:
+                    Console.ForegroundColor = ConsoleColor.Blue;
+                    break;
+                case MonsterRank.Unique:
+                    Console.ForegroundColor = ConsoleColor.Magenta;
+                    break;
+                case MonsterRank.Legendary:
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    break;
+                case MonsterRank.Ancient:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
             }
-
-        }
-
-        public static class GameHelper
-        {
-            public static void GetMonsterRankToColor(MonsterRank rank)
-            {
-                switch (rank)
-                {
-                    case MonsterRank.None:
-                        Console.ForegroundColor = ConsoleColor.White;
-                        break;
-                    case MonsterRank.Normal:
-                        Console.ForegroundColor = ConsoleColor.Green;
-                        break;
-                    case MonsterRank.Rare:
-                        Console.ForegroundColor = ConsoleColor.Blue;
-                        break;
-                    case MonsterRank.Unique:
-                        Console.ForegroundColor = ConsoleColor.Magenta;
-                        break;
-                    case MonsterRank.Legendary:
-                        Console.ForegroundColor = ConsoleColor.Yellow;
-                        break;
-                    case MonsterRank.Ancient:
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        break;
-                }
-                Console.Write($"[{rank.ToString()}]");
-                Console.ResetColor();
-            }
-        }
-
-        internal class Program
-        {
-            static void Main(string[] args)
-            {
-
-            }
+            Console.Write($"[{rank.ToString()}]");
+            Console.ResetColor();
         }
     }
 
@@ -71,7 +37,7 @@
     {
         static void Main(string[] args)
         {
-            
+
         }
     }
 }
