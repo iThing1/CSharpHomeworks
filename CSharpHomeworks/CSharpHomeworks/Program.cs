@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace CSharpHomeworks
 {
@@ -28,16 +29,39 @@ namespace CSharpHomeworks
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.Write($"[{rank.ToString()}]");
+            Console.WriteLine($"[{rank.ToString()}]");
             Console.ResetColor();
         }
+
+        public static void GetAttackTypeToIcon(AttackType type)
+        {
+            switch (type)
+            {
+                case AttackType.None:
+                    Console.WriteLine("None");
+                    break;
+                case AttackType.Melee:
+                    Console.WriteLine("⚔");
+                    break;
+                case AttackType.Magic:
+                    Console.WriteLine("✨");
+                    break;
+                case AttackType.Chaos:
+                    Console.WriteLine("🌀");
+                    break;
+            }
+        }
+
     }
 
     internal class Program
     {
         static void Main(string[] args)
         {
+            Console.OutputEncoding = Encoding.UTF8;     // 특수문자 출력을 위해 사용
+            FantasyMonster monster = new BlackDragon();
 
+            monster.DisplayMonsterInfo();
         }
     }
 }
