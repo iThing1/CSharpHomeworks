@@ -117,7 +117,46 @@ namespace CSharpHomeworks
         }
     }
 
-    
+    public class SummonSystem
+    {
+        Random rand = new Random();
+        private List<FantasyMonster> monsterPool;
+        private Stack<string> drawLog = new Stack<string>();
+
+        public SummonSystem(List<FantasyMonster> list)
+        {
+            this.monsterPool = list;
+        }
+
+        public List<FantasyMonster> Summon(int count)
+        {
+            List<FantasyMonster> resultList = new List<FantasyMonster>();
+
+            Console.WriteLine($"=== {count}회 연속 소환을 시작합니다! ===");
+            for (int i = 0; i < count; i++)
+            {
+                int index = rand.Next(0, monsterPool.Count);
+                FantasyMonster selected = monsterPool[index];
+
+                resultList.Add(selected);
+                string log = $"[{DateTime.Now:HH:mm:ss}] {selected.Stats.name}";
+                drawLog.Push(log);
+
+                Console.WriteLine($"{i + 1}회차: {selected.Stats.name} 획득!");
+            }
+
+            return resultList;
+        }
+
+        public void ShowDrawLog()
+        {
+            Console.WriteLine("=== 최근 획득 기록 ===");
+            foreach (var log in drawLog)
+            {
+                Console.WriteLine(log);
+            }
+        }
+    }
 
     internal class Program
     {
