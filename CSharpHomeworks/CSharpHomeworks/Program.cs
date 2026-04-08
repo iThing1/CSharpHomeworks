@@ -18,7 +18,7 @@ namespace CSharpHomeworks
 
         public void AddCard(int id)
         {
-            if (monsterDataSheet == null || !monsterDataSheet.TryGetValue(id, out FantasyMonster? monster))
+            if (!monsterDataSheet.TryGetValue(id, out FantasyMonster? monster))
             {
                 Console.WriteLine($"[오류] ID {id}에 해당하는 몬스터 데이터가 존재하지 않습니다.");
                 return;
@@ -100,7 +100,7 @@ namespace CSharpHomeworks
 
         public void DisplayCardInMyDeck(int id)
         {
-            if (!playerDeck.ContainsKey(id))
+            if (!playerDeck.ContainsKey(id) || playerDeck[id] <= 0)
             {
                 Console.WriteLine("내 덱에 없는 카드입니다.");
                 return;
