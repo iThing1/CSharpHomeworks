@@ -59,9 +59,7 @@ namespace CSharpHomeworks
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;     // 특수문자 출력을 위해 사용
-            FantasyMonster monster = new BlackDragon();
 
-            monster.DisplayMonsterInfo();
         }
     }
 }

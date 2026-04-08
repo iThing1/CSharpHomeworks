@@ -22,38 +22,52 @@ namespace CSharpHomeworks
         Chaos
     }
 
+    public struct MonsterStats
+    {
+        public int id;
+        public MonsterRank rank;
+        public AttackType type;
+        public int cost;
+        public int attack;
+        public int maxHp;
+
+        public MonsterStats(int id, MonsterRank r, AttackType t, int c, int atk, int hp)
+        {
+            this.id = id;
+            rank = r; type = t; cost = c; attack = atk; maxHp = hp;
+        }
+    }
+
     public class FantasyMonster
-    {  
+    {
         public string Name { get; protected set; } = string.Empty;
-        public MonsterRank Rank { get; protected set; }
-        public int Cost { get; protected set; }
-        public AttackType atkType { get; protected set; }
-        public int Atk { get; protected set; }
-        public int MaxHp { get; protected set; }
+        public MonsterStats Stats { get; protected set; }
         public int CurHp { get; protected set; }
+
+        public FantasyMonster(string name, MonsterStats stats)
+        {
+            Name = name;
+            Stats = stats;
+            CurHp = stats.maxHp;
+        }
 
         public void DisplayMonsterInfo()
         {
             Console.WriteLine("===============");
-            GameHelper.GetMonsterRankToColor(Rank);
-            Console.Write($"{Name}\ncost: {Cost} ");
-            GameHelper.GetAttackTypeToIcon(atkType);
-            Console.WriteLine($"Atk {Atk} / Hp {CurHp}");
+            GameHelper.GetMonsterRankToColor(Stats.rank);
+            Console.Write($"{Name}\ncost: {Stats.cost} ");
+            GameHelper.GetAttackTypeToIcon(Stats.type);
+            Console.WriteLine($"Atk {Stats.attack} / Hp {CurHp}");
             Console.WriteLine("===============");
         }
     }
 
     public class BlackDragon : FantasyMonster, Immune
     {
-        public BlackDragon() 
+        public BlackDragon() : base("블랙 드래곤", new MonsterStats())
         {
-            Name = "블랙 드래곤";
-            Rank = MonsterRank.Legendary;
-            Cost = 9;
-            atkType = AttackType.Melee;
-            Atk = 12;
-            MaxHp = 12;
-            CurHp = MaxHp;
+            Stats = new MonsterStats(101, MonsterRank.Legendary, AttackType.Melee, 9, 12, 12);
+            CurHp = Stats.maxHp;
         }
 
         public void ImmuneEffect()
@@ -62,8 +76,27 @@ namespace CSharpHomeworks
         }
     }
 
+    public class Slime : FantasyMonster, ISplittable
+    {
+        public Slime() : base("슬라임", new MonsterStats())
+        {
+            Stats = new MonsterStats(501, MonsterRank.Normal, AttackType.Magic, 2, 1, 2);
+            CurHp = Stats.maxHp;
+        }
+
+        public void SplittableEffect()
+        {
+            Console.WriteLine("슬라임이 분열한다!!");
+        }
+    }
+
     public interface Immune
     {
         public void ImmuneEffect();
+    }
+
+    public interface ISplittable
+    {
+        public void SplittableEffect();
     }
 }
