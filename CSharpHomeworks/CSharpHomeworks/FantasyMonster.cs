@@ -25,28 +25,28 @@ namespace CSharpHomeworks
     public struct MonsterStats
     {
         public int id;
+        public string name;
         public MonsterRank rank;
         public AttackType type;
         public int cost;
         public int attack;
         public int maxHp;
 
-        public MonsterStats(int id, MonsterRank r, AttackType t, int c, int atk, int hp)
+        public MonsterStats(int id, string name, MonsterRank r, AttackType t, int c, int atk, int hp)
         {
             this.id = id;
+            this.name = name;
             rank = r; type = t; cost = c; attack = atk; maxHp = hp;
         }
     }
 
     public class FantasyMonster
     {
-        public string Name { get; protected set; } = string.Empty;
         public MonsterStats Stats { get; protected set; }
         public int CurHp { get; protected set; }
 
-        public FantasyMonster(string name, MonsterStats stats)
+        public FantasyMonster(MonsterStats stats)
         {
-            Name = name;
             Stats = stats;
             CurHp = stats.maxHp;
         }
@@ -55,7 +55,7 @@ namespace CSharpHomeworks
         {
             Console.WriteLine("===============");
             GameHelper.GetMonsterRankToColor(Stats.rank);
-            Console.Write($"{Name}\ncost: {Stats.cost} ");
+            Console.Write($"{Stats.name}\ncost: {Stats.cost} ");
             GameHelper.GetAttackTypeToIcon(Stats.type);
             Console.WriteLine($"Atk {Stats.attack} / Hp {CurHp}");
             Console.WriteLine("===============");
@@ -64,11 +64,8 @@ namespace CSharpHomeworks
 
     public class BlackDragon : FantasyMonster, Immune
     {
-        public BlackDragon() : base("블랙 드래곤", new MonsterStats())
-        {
-            Stats = new MonsterStats(101, MonsterRank.Legendary, AttackType.Melee, 9, 12, 12);
-            CurHp = Stats.maxHp;
-        }
+        public BlackDragon() 
+            : base(new MonsterStats(101, "블랙 드래곤", MonsterRank.Legendary, AttackType.Melee, 9, 12, 12)) { }
 
         public void ImmuneEffect()
         {
@@ -78,11 +75,9 @@ namespace CSharpHomeworks
 
     public class Slime : FantasyMonster, ISplittable
     {
-        public Slime() : base("슬라임", new MonsterStats())
-        {
-            Stats = new MonsterStats(501, MonsterRank.Normal, AttackType.Magic, 2, 1, 2);
-            CurHp = Stats.maxHp;
-        }
+        public Slime()
+            : base(new MonsterStats(501, "슬라임", MonsterRank.Normal, AttackType.Magic, 2, 1, 2)) { }
+
 
         public void SplittableEffect()
         {
