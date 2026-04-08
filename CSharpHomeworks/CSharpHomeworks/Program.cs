@@ -133,7 +133,7 @@ namespace CSharpHomeworks
                 if (monsterDataSheet.TryGetValue(cardId, out FantasyMonster? monster))
                 {
                     GameHelper.GetMonsterRankToColor(monster.Stats.rank);
-                    Console.Write($"{monster.Stats.name} | 수량: {cardCount} / {MAX_CARD_COUNT} ");
+                    Console.Write($"[{monster.Stats.id}]{monster.Stats.name} | 수량: {cardCount} / {MAX_CARD_COUNT} ");
                     GameHelper.GetAttackTypeToIcon(monster.Stats.type);
                 }
                 else
@@ -143,6 +143,20 @@ namespace CSharpHomeworks
             }
 
             Console.WriteLine("==========================\n");
+        }
+
+        public void DisplayCardInMyDeck(int id)
+        {
+            if (playerDeck.ContainsKey(id))
+            {
+                if (monsterDataSheet.TryGetValue(id, out FantasyMonster? monster))
+                {
+                    monster.DisplayMonsterInfo();
+                    if (monster is BlackDragon dragon) dragon.ImmuneEffect();
+                }
+            }
+            else
+                Console.WriteLine("내 덱에 없는 카드입니다.");
         }
     }
 
@@ -160,12 +174,34 @@ namespace CSharpHomeworks
             foreach (var monster in monsterPool)
             {
                 testSheet.Add(monster.Stats.id, monster);
-                if (monster is BlackDragon dragon)
-                {
-                    dragon.ImmuneEffect();
-                }
             }
 
+            DeckManager myDeck = new DeckManager(testSheet);
+            Console.WriteLine("\n=== [1] 카드 추가 테스트 ===");
+            myDeck.AddCard(101);
+            myDeck.AddCard(101);
+            myDeck.AddCard(201);
+            myDeck.AddCard(401);
+
+            Console.WriteLine("\n=== [2] 내 덱 조회하기 (상세정보 보기)===");
+            myDeck.DisplayDeck();
+            Console.Write("조회할 몬스터 ID를 입력하세요: ");
+
+            if (int.TryParse(Console.ReadLine(), out int searchId))
+            {
+                myDeck.DisplayCardInMyDeck(searchId);
+            }
+
+            Console.WriteLine("\n=== [3] 내 덱에서 카드 제거 ===");
+            Console.Write("제거할 몬스터 ID를 입력하세요: ");
+
+            if (int.TryParse(Console.ReadLine(), out int removeId))
+            {
+                myDeck.RemoveCard(removeId);
+            }
+
+            myDeck.DisplayDeck();
+            Console.ReadLine();
         }
     }
 }
