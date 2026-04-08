@@ -51,5 +51,41 @@ namespace CSharpHomeworks
             }
         }
 
+        public static void PrintMessage(string message, ConsoleColor color = ConsoleColor.White)
+        {
+            Console.ForegroundColor = color;
+            Console.WriteLine(message);
+            Console.ResetColor();
+        }
+
+        public static void PrintLine(int length = 40, char symbol = '=')
+        {
+            Console.WriteLine(new string(symbol, length));
+        }
+
+        public static int CheckInputIsNumber(string? input, int min, int max)
+        {
+            if (string.IsNullOrWhiteSpace(input) || !int.TryParse(input, out int number))
+            {
+                Console.WriteLine("[System] 올바른 숫자를 입력해주세요.");
+                Console.ReadKey();
+                return -1;
+            }
+
+            if (number < min || number > max)
+            {
+                Console.WriteLine($"[System] {min}~{max} 사이의 숫자를 입력해주세요.");
+                Console.ReadKey();
+                return -1;
+            }
+
+            return number;
+        }
+
+        public static void WaitForKey()
+        {
+            Console.WriteLine("\n아무 키나 누르면 메뉴로 돌아갑니다.");
+            Console.ReadKey();
+        }
     }
 }
