@@ -97,19 +97,27 @@ namespace CSharpHomeworks
 
         public void DisplayCardInMyDeck(int id)
         {
-            if (playerDeck.ContainsKey(id))
+            if (!playerDeck.ContainsKey(id))
             {
-                if (monsterDataSheet.TryGetValue(id, out FantasyMonster? monster))
-                {
-                    monster.DisplayMonsterInfo();
-                    if (monster is BlackDragon dragon) dragon.ImmuneEffect();
-                    else if (monster is Slime slime) slime.SplittableEffect();
-                }
-            }
-            else
                 Console.WriteLine("내 덱에 없는 카드입니다.");
+                return;
+            }
+                
+            if (monsterDataSheet.TryGetValue(id, out FantasyMonster? monster))
+            {
+                monster.DisplayMonsterInfo();
+                CheckSpecialEffect(monster);
+            }
+        }
+
+        public void CheckSpecialEffect(FantasyMonster monster)
+        {
+            if (monster is IImmune immune) immune.ImmuneEffect();
+            if (monster is ISplittable splittable) splittable.SplittableEffect();       
         }
     }
+
+    
 
     internal class Program
     {
