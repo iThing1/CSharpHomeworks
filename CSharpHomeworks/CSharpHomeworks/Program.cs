@@ -29,10 +29,10 @@ namespace CSharpHomeworks
                 if (playerDeck[id] < MAX_CARD_COUNT)
                 {
                     playerDeck[id]++;
-                    Console.WriteLine($"[성공] {cardName} 카드를 추가했습니다. (현재 {playerDeck[id]}장)");
+                    GameHelper.PrintMessage($"[성공] {cardName} 카드를 추가했습니다. (현재 {playerDeck[id]}장)", ConsoleColor.Green);
                     return;
                 }
-                Console.WriteLine($"[불가] {cardName}는 이미 최대치({MAX_CARD_COUNT}장)입니다.");
+                GameHelper.PrintMessage($"[불가] {cardName}는 이미 최대치({MAX_CARD_COUNT}장)입니다.", ConsoleColor.Yellow);
             }
             else
             {
@@ -69,7 +69,9 @@ namespace CSharpHomeworks
 
         public void DisplayDeck()
         {
-            Console.WriteLine("\n===== 현재 내 덱 상태 =====");
+            GameHelper.PrintLine(30, '=');
+            GameHelper.PrintMessage("      현재 내 덱 상태      ");
+            GameHelper.PrintLine(30, '=');
             if (playerDeck == null || playerDeck.Count == 0)
             {
                 Console.WriteLine("덱이 비어 있습니다.");
@@ -92,7 +94,7 @@ namespace CSharpHomeworks
                 }
             }
 
-            Console.WriteLine("==========================\n");
+            GameHelper.PrintLine(30, '=');
         }
 
         public void DisplayCardInMyDeck(int id)
@@ -139,9 +141,10 @@ namespace CSharpHomeworks
                 FantasyMonster selected = monsterPool[index];
 
                 resultList.Add(selected);
-                string log = $"[{DateTime.Now:HH:mm:ss}] {selected.Stats.name}";
+                string log = $"[{DateTime.Now:HH:mm:ss}] {selected.Stats.name} ";
+                
                 drawLog.Push(log);
-
+ 
                 Console.WriteLine($"{i + 1}회차: {selected.Stats.name} 획득!");
             }
 
@@ -160,6 +163,21 @@ namespace CSharpHomeworks
 
     internal class Program
     {
+        public static void ShowTitle()
+        {
+            Console.Clear();
+            GameHelper.PrintLine(40, '=');
+            Console.WriteLine("        몬스터 카드 관리 시스템         ");
+            GameHelper.PrintLine(40, '=');
+            Console.WriteLine(" 1. 몬스터 랜덤 소환 (Summon)");
+            Console.WriteLine(" 2. 내 덱 확인 및 상세 조회");
+            Console.WriteLine(" 3. 최근 소환 기록 확인 (Stack)");
+            Console.WriteLine(" 4. 내 덱에서 카드 제거");
+            Console.WriteLine(" 0. 프로그램 종료");
+            GameHelper.PrintLine(40, '=');
+            Console.Write("메뉴를 선택하세요: ");
+        }
+
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;     // 특수문자 출력을 위해 사용
@@ -175,31 +193,55 @@ namespace CSharpHomeworks
             }
 
             DeckManager myDeck = new DeckManager(testSheet);
-            Console.WriteLine("\n=== [1] 카드 추가 테스트 ===");
-            myDeck.AddCard(101);
-            myDeck.AddCard(101);
-            myDeck.AddCard(201);
-            myDeck.AddCard(401);
+            SummonSystem summoner = new SummonSystem(monsterPool);
 
-            Console.WriteLine("\n=== [2] 내 덱 조회하기 (상세정보 보기)===");
-            myDeck.DisplayDeck();
-            Console.Write("조회할 몬스터 ID를 입력하세요: ");
-
-            if (int.TryParse(Console.ReadLine(), out int searchId))
+            bool isRunning = true;
+            while (isRunning)
             {
-                myDeck.DisplayCardInMyDeck(searchId);
+                Console.Clear();
+                ShowTitle();
+
+                int menuChoice = GameHelper.CheckInputIsNumber(Console.ReadLine(), 0, 4);
+                if (menuChoice == -1) continue;
+
+                switch (menuChoice)
+                {
+                    case 1:
+                        Console.Write("\n몇 회 소환하시겠습니까? (1~10): ");
+                        int count = GameHelper.CheckInputIsNumber(Console.ReadLine(), 1, 10);
+                        if (count != -1)
+                        {
+                            var results = summoner.Summon(count);
+                            foreach (var m in results) myDeck.AddCard(m.Stats.id);
+                        }
+                        GameHelper.WaitForKey();
+                        break;
+                    case 2:
+                        myDeck.DisplayDeck();
+                        Console.Write("상세 조회할 ID 입력 (취소는 0): ");
+                        int searchID = GameHelper.CheckInputIsNumber(Console.ReadLine(), 0, 999);
+                        if (searchID == -1) continue;
+                        myDeck.DisplayCardInMyDeck(searchID);
+                        GameHelper.WaitForKey();
+                        break;
+                    case 3: 
+                        summoner.ShowDrawLog();
+                        GameHelper.WaitForKey();
+                        break;
+                    case 4:
+                        myDeck.DisplayDeck();
+                        Console.Write("제거할 ID 입력: ");
+                        int removeID = GameHelper.CheckInputIsNumber(Console.ReadLine(), 0, 999);
+                        if (removeID == -1) continue;
+                        myDeck.RemoveCard(removeID);
+                        GameHelper.WaitForKey();
+                        break;
+                    case 0:
+                        GameHelper.PrintMessage("\n게임을 종료합니다. 이용해주셔서 감사합니다!", ConsoleColor.Cyan);
+                        isRunning = false;
+                        break;
+                }
             }
-
-            Console.WriteLine("\n=== [3] 내 덱에서 카드 제거 ===");
-            Console.Write("제거할 몬스터 ID를 입력하세요: ");
-
-            if (int.TryParse(Console.ReadLine(), out int removeId))
-            {
-                myDeck.RemoveCard(removeId);
-            }
-
-            myDeck.DisplayDeck();
-            Console.ReadLine();
         }
     }
 }
