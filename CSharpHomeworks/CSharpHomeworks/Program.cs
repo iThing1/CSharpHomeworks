@@ -8,12 +8,30 @@ namespace CSharpHomeworks
     public class DeckManager
     {
         private Dictionary<int, int> playerDeck = new Dictionary<int, int>();
-        private const int MAX_CARD_COUNT = 3;
+        private const int MAX_CARD_COUNT = 5;
 
         private Dictionary<int, FantasyMonster> monsterDataSheet;
+        private HashSet<int> unlockedAchievements = new HashSet<int>();
         public DeckManager(Dictionary<int, FantasyMonster> dataSheet)
         {
             this.monsterDataSheet = dataSheet;
+        }
+
+        private void CheckAchievement(int id, int currentCount)
+        {
+            if (id == 101 && currentCount >= 3)
+            {
+                int achievementId = 7001;
+                if (unlockedAchievements.Add(achievementId))
+                {
+                    GameHelper.PrintMessage("\n[업적 달성!] 전설의 용 군단: 블랙 드래곤 3장 수집 완료!", ConsoleColor.Yellow);
+                }
+            }
+
+            if (unlockedAchievements.Add(1000))
+            {
+                GameHelper.PrintMessage("\n[업적 달성!] 첫 번째 동료: 덱에 카드를 처음으로 추가함!",ConsoleColor.Yellow);
+            }
         }
 
         public void AddCard(int id)
@@ -31,6 +49,7 @@ namespace CSharpHomeworks
                 {
                     playerDeck[id]++;
                     GameHelper.PrintMessage($"[성공] {cardName} 카드를 추가했습니다. (현재 {playerDeck[id]}장)", ConsoleColor.Green);
+                    CheckAchievement(id, playerDeck[id]);
                     return;
                 }
                 GameHelper.PrintMessage($"[불가] {cardName}는 이미 최대치({MAX_CARD_COUNT}장)입니다.", ConsoleColor.Yellow);
@@ -39,6 +58,7 @@ namespace CSharpHomeworks
             {
                 playerDeck.Add(id, 1);
                 Console.WriteLine($"[성공] {cardName} 카드를 덱에 처음 등록했습니다. (현재 1장)");
+                CheckAchievement(id, 1);
             }
         }
 
@@ -208,6 +228,8 @@ namespace CSharpHomeworks
 
             DeckManager myDeck = new DeckManager(testSheet);
             SummonSystem summoner = new SummonSystem(monsterPool);
+
+
 
             bool isRunning = true;
             while (isRunning)
