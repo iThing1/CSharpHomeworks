@@ -12,9 +12,12 @@
             {
                 if (sortTestArray[i] < sortTestArray[minIdx])
                 {
-                    minIdx = j;
+                    minIdx = i;
                 }
             }
+            int temp = sortTestArray[0];
+            sortTestArray[0] = sortTestArray[minIdx];
+            sortTestArray[minIdx] = temp;
 
             foreach (var num in sortTestArray)
             {
