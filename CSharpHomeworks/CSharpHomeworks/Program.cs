@@ -17,12 +17,11 @@
 
         void Merge(int[] sortTestArray, int left, int mid, int right)
         {
-            int[] temp = new int[right - left + 1]; // 임시 저장
-            int i = left;         // 왼쪽 배열 시작점
-            int j = mid + 1;   // 오른쪽 배열 시작점
-            int k = 0;           // 임시 배열의 인덱스
+            int[] temp = new int[right - left + 1];
+            int i = left;
+            int j = mid + 1;
+            int k = 0;
 
-            // 양쪽 배열에 데이터가 남아있는 동안 비교해서 작은 쪽을 먼저 담음
             while (i <= mid && j <= right)
             {
                 if (sortTestArray[i] <= sortTestArray[j])
@@ -31,13 +30,24 @@
                     temp[k++] = sortTestArray[j++];
             }
 
-            // 한쪽 배열이 먼저 끝나면 남은 데이터들을 몽땅 털어 넣음
             while (i <= mid) temp[k++] = sortTestArray[i++];
             while (j <= right) temp[k++] = sortTestArray[j++];
 
-            // 임시 배열에 정렬된 데이터를 원본 배열에 다시 복사
             for (i = 0; i < temp.Length; i++)
                 sortTestArray[left + i] = temp[i];
+        }
+
+        void MergeSort(int[] sortTestArray, int left, int right)
+        {
+            if (left < right)
+            {
+                int mid = (left + right) / 2;
+
+                MergeSort(sortTestArray, left, mid);      // 왼쪽 반 쪼개기
+                MergeSort(sortTestArray, mid + 1, right); // 오른쪽 반 쪼개기
+
+                Merge(sortTestArray, left, mid, right);   // 정렬하며 합치기
+            }
         }
     }
 }
