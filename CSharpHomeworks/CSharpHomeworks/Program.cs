@@ -6,20 +6,21 @@
         {
             int[] sortTestArray = { 10, 1, 2, 15, 6, 8, 12, 76, 7, 21, 4 };
 
+            QuickSort(sortTestArray, 0, sortTestArray.Length - 1);
+
             foreach (var num in sortTestArray)
             {
                 Console.WriteLine(num);
             }
 
         }
+
         static void QuickSort(int[] sortTestArray, int left, int right)
         {
             if (left < right)
             {
-                // 피벗의 최종 위치를 받는 변수
                 int pivotIndex = Partition(sortTestArray, left, right);
 
-                // 피벗을 제외한 두 그룹을 각각 재귀적으로 정렬
                 QuickSort(sortTestArray, left, pivotIndex - 1);
                 QuickSort(sortTestArray, pivotIndex + 1, right);
             }
