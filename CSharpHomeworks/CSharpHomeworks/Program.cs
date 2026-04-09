@@ -8,10 +8,10 @@
             // 1. 버블 정렬
             // 인접 데이터를 비교하여 정렬
             bool isSwapped;
-            for (int i = 0; i < sortTestArray.Count() - 1; i++)
+            for (int i = 0; i < sortTestArray.Length - 1; i++)
             {
                 isSwapped = false;
-                for (int j = 0; j < sortTestArray.Count() - 1 - i; j++)
+                for (int j = 0; j < sortTestArray.Length - 1 - i; j++)
                 {
                     int num1 = sortTestArray[j];
                     int num2 = sortTestArray[j + 1];
