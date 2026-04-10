@@ -1,0 +1,93 @@
+[
+  {
+    "Id": "item_000",
+    "Name": "None",
+    "Description": "None",
+    "Type": "None",
+    "SellPrice": 0
+  },
+  {
+    "Id": "item_Potion_001",
+    "Name": "소형_힐링포션",
+    "Description": "체력을 조금 회복시켜주는 물약이다",
+    "Type": "Potion",
+    "SellPrice": 50
+  },
+  {
+    "Id": "item_Potion_002",
+    "Name": "중형_힐링포션",
+    "Description": "체력을 적당히 회복시켜주는 물약이다",
+    "Type": "Potion",
+    "SellPrice": 80
+  },
+  {
+    "Id": "item_Potion_003",
+    "Name": "대형_힐링포션",
+    "Description": "체력을 많이 회복시켜주는 물약이다",
+    "Type": "Potion",
+    "SellPrice": 100
+  },
+  {
+    "Id": "item_Potion_011",
+    "Name": "소형_기력포션",
+    "Description": "기력을 조금 회복시켜주는 물약이다",
+    "Type": "Potion",
+    "SellPrice": 50
+  },
+  {
+    "Id": "item_Potion_012",
+    "Name": "중형_기력포션",
+    "Description": "기력을 적당히 회복시켜주는 물약이다",
+    "Type": "Potion",
+    "SellPrice": 80
+  },
+  {
+    "Id": "item_Potion_013",
+    "Name": "대형_기력포션",
+    "Description": "기력을 많이 회복시켜주는 물약이다",
+    "Type": "Potion",
+    "SellPrice": 100
+  },
+  {
+    "Id": "item_Weapon_001",
+    "Name": "목검",
+    "Description": "나무로 만든 기초적인 검이다",
+    "Type": "Weapon",
+    "SellPrice": 100
+  },
+  {
+    "Id": "item_Weapon_002",
+    "Name": "청동검",
+    "Description": "청동으로 만든 독특한 검이다",
+    "Type": "Weapon",
+    "SellPrice": 200
+  },
+  {
+    "Id": "item_Weapon_003",
+    "Name": "구리검",
+    "Description": "구리로 만든 검이다",
+    "Type": "Weapon",
+    "SellPrice": 400
+  },
+  {
+    "Id": "item_Weapon_004",
+    "Name": "철검",
+    "Description": "단단한 철을 제련해 만든 검이다",
+    "Type": "Weapon",
+    "SellPrice": 800
+  },
+  {
+    "Id": "item_Armor_001",
+    "Name": "나무_갑옷",
+    "Description": "나무를 잘라 대충 엮어 만든 갑옷이다",
+    "Type": "Armor",
+    "SellPrice": 150
+  },
+  {
+    "Id": "item_Armor_002",
+    "Name": "구리_갑옷",
+    "Description": "구리로 만든 갑옷이다",
+    "Type": "Armor",
+    "SellPrice": 300
+  }
+]
